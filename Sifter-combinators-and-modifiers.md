@@ -27,12 +27,17 @@ You can start modification by wrapping a sifter with `sifters.WithMod(sifter)`, 
 
 If a sifter modified by `.AcceptEarly()` are used in `Pipeline(...)` and the modified sifter accepts an event, the overall pipeline accepts it immediately, and all sifters after that sifter are skipped.
 
-### `.OnlyIf(cond) / .OnlyIfNot(cond)`
+### `.OnlyIf(cond)`
 
 If a sifter modified by `.OnlyIf(cond)` are used in `Pipeline(...)` or `OneOf(...)`, the combined sifter first applies `cond` to an input. Then,
 - if `cond` *accepts* the input, the modified sifter is applied to the input normally.
 - if `cond` *rejects* the input, the modified sifter is *skipped* and move to next.
 
-`.OnlyIfNot(cond)` is opposite of `.OnlyIf(cond)`.
-
 `cond` can be arbitrary event-sifter. 
+
+### `.OnlyIfNot(cond)`
+
+The opposite of `.OnlyIf(cond)`.
+
+- if `cond` *rejects* the input, the modified sifter is applied to the input normally.
+- if `cond` *accepts* the input, the modified sifter is *skipped* and move to next.
